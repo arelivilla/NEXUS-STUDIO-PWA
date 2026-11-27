@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle de Producto | NEXUS STUDIO</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand"><span class="brand-badge">N</span><span>NEXUS STUDIO</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="">Inicio</a>
+        <a href="catalogo.html" class="active">Catálogo</a>
+        <a href="contacto.html" class="">Contacto & Ubicación</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" onclick="toggleTheme()">🌙 Oscuro</button>
+        <a href="carrito.html#favoritos" class="icon-btn">❤️ <span id="fav-badge" class="badge-count">0</span></a>
+        <a href="carrito.html" class="icon-btn">🛒 <span id="cart-badge" class="badge-count">0</span></a>
+        <button id="auth-btn" class="btn btn-outline" onclick="openAuthModal()">Iniciar sesión</button>
+      </div>
+    </div>
+  </header>
+  <main><section class="container" style="padding-top:1.5rem;">
+  <a href="catalogo.html" style="color:var(--primary);font-weight:600;">← Volver al catálogo</a>
+  <div id="product-detail-container" class="detail-grid"></div>
+  <div class="detail-grid">
+    <div><h2>Opiniones</h2><div id="reviews-list" style="margin-top:0.75rem;"></div></div>
+    <div class="summary-box"><h3>Publicar reseña</h3><form id="review-form" onsubmit="submitReview(event, currentProduct.id)"><div class="form-group"><label>Nombre</label><input type="text" id="rev-author" class="form-control"></div><div class="form-group"><label>Calificación</label><select id="rev-rating" class="form-control"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option></select></div><div class="form-group"><label>Comentario</label><textarea id="rev-text" rows="3" class="form-control" required></textarea></div><div class="form-group"><label>Fotos (obligatorio)</label><input type="file" id="rev-photos" accept="image/*" multiple class="form-control" onchange="handlePhotoUpload(event)"><div id="photo-preview" style="display:flex;gap:0.5rem;margin-top:0.5rem;"></div></div><button type="submit" class="btn btn-primary" style="width:100%;">Publicar</button></form></div>
+  </div>
+  <h2 style="margin-top:2rem;margin-bottom:1rem;">Relacionados</h2>
+  <div id="related-products" class="grid-products"></div>
+</section></main>
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>© 2026 NEXUS STUDIO. Todos los derechos reservados.</span>
+      <span>Guadalajara, Jal. · PWA Lista</span>
+    </div>
+  </footer>
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h3 id="auth-title">Iniciar Sesión</h3>
+        <button class="icon-btn" onclick="closeAuthModal()">✕</button>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)">
+        <div id="auth-name-group" class="form-group" style="display:none;"><label for="auth-name">Nombre</label><input type="text" id="auth-name" class="form-control"></div>
+        <div class="form-group"><label for="auth-email">Correo</label><input type="email" id="auth-email" class="form-control" required></div>
+        <div class="form-group"><label for="auth-pass">Contraseña</label><input type="password" id="auth-pass" class="form-control" required></div>
+        <button id="auth-submit-btn" type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
+      </form>
+      <p id="auth-switch-text" style="font-size:0.85rem;text-align:center;margin-top:0.85rem;"></p>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/producto.js"></script>
+</body>
+</html>

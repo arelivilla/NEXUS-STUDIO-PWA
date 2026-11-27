@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | NEXUS STUDIO</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand"><span class="brand-badge">N</span><span>NEXUS STUDIO</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="">Inicio</a>
+        <a href="catalogo.html" class="active">Catálogo</a>
+        <a href="contacto.html" class="">Contacto & Ubicación</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" onclick="toggleTheme()">🌙 Oscuro</button>
+        <a href="carrito.html#favoritos" class="icon-btn">❤️ <span id="fav-badge" class="badge-count">0</span></a>
+        <a href="carrito.html" class="icon-btn">🛒 <span id="cart-badge" class="badge-count">0</span></a>
+        <button id="auth-btn" class="btn btn-outline" onclick="openAuthModal()">Iniciar sesión</button>
+      </div>
+    </div>
+  </header>
+  <main><section class="container catalog-layout">
+  <aside class="filters-panel">
+    <h3 style="margin-bottom:1rem;">Filtros</h3>
+    <div class="form-group"><label for="filter-search">Buscar</label><input type="text" id="filter-search" class="form-control" oninput="applyFilters()"></div>
+    <div class="form-group"><label for="filter-category">Categoría</label><select id="filter-category" class="form-control" onchange="applyFilters()"><option value="Todas">Todas</option><option value="Monitores">Monitores</option><option value="Periféricos">Periféricos</option><option value="Audio">Audio</option><option value="Accesorios">Accesorios</option></select></div>
+    <div class="form-group"><label for="filter-price">Precio máx: <strong id="price-val">,000 MXN</strong></label><input type="range" id="filter-price" min="300" max="4000" step="100" value="4000" style="width:100%;" oninput="applyFilters()"></div>
+    <div class="form-group"><label for="filter-sort">Ordenar</label><select id="filter-sort" class="form-control" onchange="applyFilters()"><option value="featured">Destacados</option><option value="price-asc">Menor precio</option><option value="price-desc">Mayor precio</option><option value="rating">Calificación</option></select></div>
+    <button class="btn btn-outline" style="width:100%;" onclick="resetFilters()">Limpiar</button>
+  </aside>
+  <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;"><h1>Catálogo</h1><span id="results-count" style="color:var(--text-muted);"></span></div><div id="catalog-grid" class="grid-products"></div></div>
+</section></main>
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>© 2026 NEXUS STUDIO. Todos los derechos reservados.</span>
+      <span>Guadalajara, Jal. · PWA Lista</span>
+    </div>
+  </footer>
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h3 id="auth-title">Iniciar Sesión</h3>
+        <button class="icon-btn" onclick="closeAuthModal()">✕</button>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)">
+        <div id="auth-name-group" class="form-group" style="display:none;"><label for="auth-name">Nombre</label><input type="text" id="auth-name" class="form-control"></div>
+        <div class="form-group"><label for="auth-email">Correo</label><input type="email" id="auth-email" class="form-control" required></div>
+        <div class="form-group"><label for="auth-pass">Contraseña</label><input type="password" id="auth-pass" class="form-control" required></div>
+        <button id="auth-submit-btn" type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
+      </form>
+      <p id="auth-switch-text" style="font-size:0.85rem;text-align:center;margin-top:0.85rem;"></p>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

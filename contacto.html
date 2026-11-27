@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto y Ubicación | NEXUS STUDIO</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand"><span class="brand-badge">N</span><span>NEXUS STUDIO</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="">Inicio</a>
+        <a href="catalogo.html" class="">Catálogo</a>
+        <a href="contacto.html" class="active">Contacto & Ubicación</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" onclick="toggleTheme()">🌙 Oscuro</button>
+        <a href="carrito.html#favoritos" class="icon-btn">❤️ <span id="fav-badge" class="badge-count">0</span></a>
+        <a href="carrito.html" class="icon-btn">🛒 <span id="cart-badge" class="badge-count">0</span></a>
+        <button id="auth-btn" class="btn btn-outline" onclick="openAuthModal()">Iniciar sesión</button>
+      </div>
+    </div>
+  </header>
+  <main><section class="container detail-grid">
+  <div class="summary-box">
+    <h1>Contáctanos</h1>
+    <div id="contact-success" style="display:none;color:var(--success);font-weight:700;margin:0.75rem 0;">✓ ¡Mensaje enviado correctamente!</div>
+    <form id="contact-form" novalidate>
+      <div class="form-group"><label>Nombre *</label><input type="text" id="contact-name" class="form-control"><div id="err-name" class="error-msg">Mínimo 3 caracteres.</div></div>
+      <div class="form-group"><label>Correo *</label><input type="email" id="contact-email" class="form-control"><div id="err-email" class="error-msg">Correo inválido.</div></div>
+      <div class="form-group"><label>Motivo</label><select id="contact-subject" class="form-control"><option>Consulta</option><option>Pedido</option><option>Soporte</option></select></div>
+      <div class="form-group"><label>Mensaje *</label><textarea id="contact-message" rows="4" class="form-control"></textarea><div id="err-message" class="error-msg">Mínimo 15 caracteres.</div></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Enviar Mensaje</button>
+    </form>
+  </div>
+  <div class="summary-box"><h2>📍 Tiendas en Guadalajara</h2><p style="margin-top:0.75rem;"><strong>Flagship Col. Americana:</strong> Av. Chapultepec Sur 480, Guadalajara, Jal.</p><p style="margin-top:0.75rem;"><strong>Boutique Zona Andares:</strong> Blvd. Puerta de Hierro 4965, Zapopan, Jal.</p></div>
+</section></main>
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>© 2026 NEXUS STUDIO. Todos los derechos reservados.</span>
+      <span>Guadalajara, Jal. · PWA Lista</span>
+    </div>
+  </footer>
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h3 id="auth-title">Iniciar Sesión</h3>
+        <button class="icon-btn" onclick="closeAuthModal()">✕</button>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)">
+        <div id="auth-name-group" class="form-group" style="display:none;"><label for="auth-name">Nombre</label><input type="text" id="auth-name" class="form-control"></div>
+        <div class="form-group"><label for="auth-email">Correo</label><input type="email" id="auth-email" class="form-control" required></div>
+        <div class="form-group"><label for="auth-pass">Contraseña</label><input type="password" id="auth-pass" class="form-control" required></div>
+        <button id="auth-submit-btn" type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
+      </form>
+      <p id="auth-switch-text" style="font-size:0.85rem;text-align:center;margin-top:0.85rem;"></p>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/contacto.js"></script>
+</body>
+</html>

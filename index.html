@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | NEXUS STUDIO</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand"><span class="brand-badge">N</span><span>NEXUS STUDIO</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="catalogo.html" class="">Catálogo</a>
+        <a href="contacto.html" class="">Contacto & Ubicación</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="icon-btn" onclick="toggleTheme()">🌙 Oscuro</button>
+        <a href="carrito.html#favoritos" class="icon-btn">❤️ <span id="fav-badge" class="badge-count">0</span></a>
+        <a href="carrito.html" class="icon-btn">🛒 <span id="cart-badge" class="badge-count">0</span></a>
+        <button id="auth-btn" class="btn btn-outline" onclick="openAuthModal()">Iniciar sesión</button>
+      </div>
+    </div>
+  </header>
+  <main><section class="container hero">
+  <div>
+    <span class="category-tag">Colección Workspace 2026</span>
+    <h1>Diseña el escritorio que inspira tus mejores ideas.</h1>
+    <p>Monitores 4K, teclados mecánicos, audio y accesorios minimalistas.</p>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <a href="catalogo.html" class="btn btn-primary">Explorar Catálogo</a>
+      <a href="contacto.html" class="btn btn-outline">Visitar Tienda Física</a>
+    </div>
+  </div>
+  <div class="summary-box" style="text-align:center;"><img src="img/p1.svg" style="margin:0 auto;max-height:210px;"></div>
+</section>
+<section class="container" style="padding:2rem 1.25rem;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;"><h2>Destacados</h2><a href="catalogo.html" style="color:var(--primary);font-weight:600;">Ver todos →</a></div>
+  <div id="featured-products" class="grid-products"></div>
+</section></main>
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>© 2026 NEXUS STUDIO. Todos los derechos reservados.</span>
+      <span>Guadalajara, Jal. · PWA Lista</span>
+    </div>
+  </footer>
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h3 id="auth-title">Iniciar Sesión</h3>
+        <button class="icon-btn" onclick="closeAuthModal()">✕</button>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)">
+        <div id="auth-name-group" class="form-group" style="display:none;"><label for="auth-name">Nombre</label><input type="text" id="auth-name" class="form-control"></div>
+        <div class="form-group"><label for="auth-email">Correo</label><input type="email" id="auth-email" class="form-control" required></div>
+        <div class="form-group"><label for="auth-pass">Contraseña</label><input type="password" id="auth-pass" class="form-control" required></div>
+        <button id="auth-submit-btn" type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
+      </form>
+      <p id="auth-switch-text" style="font-size:0.85rem;text-align:center;margin-top:0.85rem;"></p>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>
